@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ЧитайГород</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <img src="/images/icon.png" alt="Логотип" class="logo">
+    <nav>
+      <% if (user) { %>
+        <% if (user.role === 'admin' || user.role === 'manager') { %>
+          <a href="/orders">Заказы</a>
+          <a href="/catalog">Товары</a>
+        <% } else { %>
+          <a href="/catalog">Товары</a>
+        <% } %>
+      <% } else { %>
+        <a href="/catalog">Товары</a>
+      <% } %>
+    </nav>
+    <div>
+      <% if (user) { %>
+        <%= user.fullName %> (<%= user.role %>) | <a href="/logout">Выйти</a>
+      <% } else { %>
+        <a href="/login">Вход</a>
+      <% } %>
+    </div>
+  </header>
+  <main>

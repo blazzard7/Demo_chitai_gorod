@@ -1,0 +1,89 @@
+﻿* {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+body {
+  background: #FFFFFF;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #ABCFCE;
+  padding: 20px;
+  border-radius: 12px;
+}
+header {
+  background: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.logo {
+  height: 50px;
+}
+nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #546F94;
+  font-weight: bold;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.btn, button {
+  background: #546F94;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.btn-small {
+  padding: 2px 8px;
+  font-size: 0.8rem;
+}
+.high-discount {
+  background-color: #23E1EF !important;
+}
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.product-card {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  width: 200px;
+}
+table {
+  width: 100%;
+  background: white;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+.error {
+  background: #ffcccc;
+  color: red;
+  padding: 10px;
+  margin: 10px 0;
+}
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.card-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+}

@@ -1,0 +1,41 @@
+﻿<%- include('partials/header') %>
+<h1><%= order ? 'Редактировать заказ' : 'Добавить заказ' %></h1>
+<form method="POST">
+  <label>Номер заказа</label>
+  <input type="number" name="orderNumber" value="<%= order ? order.orderNumber : '' %>" required>
+
+  <label>Дата заказа</label>
+  <input type="date" name="orderDate" value="<%= order ? order.orderDate : '' %>" required>
+
+  <label>Дата доставки</label>
+  <input type="date" name="deliveryDate" value="<%= order ? order.deliveryDate : '' %>" required>
+
+  <label>Пункт выдачи</label>
+  <select name="pickupPointId" required>
+    <option value="">Выберите пункт</option>
+    <% pickupPoints.forEach(pp => { %>
+      <option value="<%= pp.id %>" <%= order && order.pickupPointId == pp.id ? 'selected' : '' %>><%= pp.address %></option>
+    <% }) %>
+  </select>
+
+  <label>Клиент</label>
+  <select name="clientId" required>
+    <option value="">Выберите клиента</option>
+    <% clients.forEach(c => { %>
+      <option value="<%= c.id %>" <%= order && order.clientId == c.id ? 'selected' : '' %>><%= c.fullName %></option>
+    <% }) %>
+  </select>
+
+  <label>Код получения</label>
+  <input type="text" name="pickupCode" value="<%= order ? order.pickupCode : '' %>" required>
+
+  <label>Статус</label>
+  <select name="status">
+    <option value="new" <%= order && order.status === 'new' ? 'selected' : '' %>>Новый</option>
+    <option value="completed" <%= order && order.status === 'completed' ? 'selected' : '' %>>Завершён</option>
+  </select>
+
+  <button class="btn">Сохранить</button>
+  <a href="/orders" class="btn">Отмена</a>
+</form>
+<%- include('partials/footer') %>

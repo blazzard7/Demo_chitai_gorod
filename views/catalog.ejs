@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+<h1>Каталог книг</h1>
+
+<% if (isStaff) { %>
+<form method="GET" class="filters">
+  <input type="text" name="search" value="<%= search %>" placeholder="Поиск по названию">
+  <select name="category">
+    <option value="">Все категории</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c.category %>" <%= category === c.category ? 'selected' : '' %>><%= c.category %></option>
+    <% }) %>
+  </select>
+  <select name="sort">
+    <option value="">Без сортировки</option>
+    <option value="price" <%= sort === 'price' ? 'selected' : '' %>>По цене</option>
+    <option value="name" <%= sort === 'name' ? 'selected' : '' %>>По названию</option>
+  </select>
+  <select name="order">
+    <option value="asc" <%= order === 'asc' ? 'selected' : '' %>>По возрастанию</option>
+    <option value="desc" <%= order === 'desc' ? 'selected' : '' %>>По убыванию</option>
+  </select>
+  <button class="btn">Применить</button>
+</form>
+
+<% if (user.role === 'admin') { %>
+  <a href="/products/add" class="btn">➕ Добавить товар</a>
+<% } %>
+<% } %>
+
+<div class="product-grid">
+  <% products.forEach(p => { %>
+    <div class="product-card <%= p.discount > 25 ? 'high-discount' : '' %>">
+      <img src="/images/<%= p.photo || 'default.jpg' %>" alt="<%= p.name %>">
+      <h3><%= p.name %></h3>
+      <p>Цена: <%= p.price %> ₽</p>
+      <% if (p.discount > 0) { %>
+        <p class="discount">Скидка: <%= p.discount %>%</p>
+      <% } %>
+      <p>Остаток: <%= p.stock %> шт.</p>
+      <% if (isStaff && user.role === 'admin') { %>
+        <div class="card-actions">
+          <a href="/products/edit/<%= p.id %>" class="btn-small">✏️</a>
+          <form method="POST" action="/products/delete/<%= p.id %>" style="display:inline;">
+            <button class="btn-small" onclick="return confirm('Удалить?')">🗑️</button>
+          </form>
+        </div>
+      <% } %>
+    </div>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>
